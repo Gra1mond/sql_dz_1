@@ -2,6 +2,9 @@
 # Duration - разница между scheduled_arrival и scheduled_departure.
 # В ответе должно быть 2 колонки [flight_no, duration]
 TASK_1_QUERY = """
+select flight_no,(scheduled_arrival - scheduled_departure) as duration from flights 
+order by duration ASC
+limit 5;
 """
 #  flight_no | duration
 # -----------+----------
@@ -16,6 +19,11 @@ TASK_1_QUERY = """
 # количество упоминаний которых меньше 50
 # В ответе должно быть 2 колонки [flight_no, count]
 TASK_2_QUERY = """
+select flight_no, count(1) from flights
+group by flight_no
+having count(1) <50
+order by count desc
+limit 3;
 """
 #  flight_no | count
 # -----------+-------
@@ -26,6 +34,10 @@ TASK_2_QUERY = """
 # Вывести число перелетов внутри одной таймзоны
 # Нужно вывести 1 значение в колонке count
 TASK_3_QUERY = """
+select count(*) from flights as f
+join airports_data as a_dep on f.departure_airport = a_dep.airport_code
+join airports_data as a_arr on f.arrival_airport = a_arr.airport_code
+where a_dep.timezone = a_arr.timezone;
 """
 #  count
 # --------
