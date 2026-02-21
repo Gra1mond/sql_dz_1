@@ -23,6 +23,7 @@ select flight_no, count(1) from flights
 group by flight_no
 having count(1) <50
 order by count desc
+
 limit 3;
 """
 #  flight_no | count
